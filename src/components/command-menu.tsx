@@ -23,7 +23,9 @@ import {
 	ArrowUpIcon,
 	CopyIcon,
 	ExternalLinkIcon,
-	PrinterIcon
+	PrinterIcon,
+	TerminalIcon,
+	FileTextIcon
 } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon, TelegramIcon } from '@/components/icons'
 import { useTheme } from 'next-themes'
@@ -63,9 +65,38 @@ const categorizeLink = (link: Link): string => {
 	return 'Links'
 }
 
+const EMPTY_LINKS: Link[] = []
+let cachedRecentRaw: string | null = null
+let cachedRecentLinks: Link[] = EMPTY_LINKS
+
+function subscribeRecentPages(callback: () => void) {
+	window.addEventListener('storage', callback)
+	window.addEventListener('recent-pages-updated', callback)
+	return () => {
+		window.removeEventListener('storage', callback)
+		window.removeEventListener('recent-pages-updated', callback)
+	}
+}
+
+function getRecentPagesSnapshot(): Link[] {
+	const raw = localStorage.getItem(RECENT_STORAGE_KEY)
+	if (raw === cachedRecentRaw) return cachedRecentLinks
+	cachedRecentRaw = raw
+	if (!raw) {
+		cachedRecentLinks = EMPTY_LINKS
+		return cachedRecentLinks
+	}
+	try {
+		cachedRecentLinks = JSON.parse(raw) as Link[]
+	} catch {
+		cachedRecentLinks = EMPTY_LINKS
+	}
+	return cachedRecentLinks
+}
+
 export function CommandMenu({ links }: Props) {
 	const [open, setOpen] = React.useState(false)
-	const [recentPages, setRecentPages] = React.useState<Link[]>([])
+	const recentPages = React.useSyncExternalStore(subscribeRecentPages, getRecentPagesSnapshot, () => EMPTY_LINKS)
 	const { theme, setTheme } = useTheme()
 
 	React.useEffect(() => {
@@ -75,18 +106,12 @@ export function CommandMenu({ links }: Props) {
 				setOpen((open) => !open)
 			}
 		}
+		const openMenu = () => setOpen(true)
 		document.addEventListener('keydown', down)
-		return () => document.removeEventListener('keydown', down)
-	}, [])
-
-	React.useEffect(() => {
-		const stored = localStorage.getItem(RECENT_STORAGE_KEY)
-		if (stored) {
-			try {
-				setRecentPages(JSON.parse(stored))
-			} catch {
-				// Invalid JSON, ignore
-			}
+		window.addEventListener('open-command-menu', openMenu)
+		return () => {
+			document.removeEventListener('keydown', down)
+			window.removeEventListener('open-command-menu', openMenu)
 		}
 	}, [])
 
@@ -95,8 +120,8 @@ export function CommandMenu({ links }: Props) {
 		window.open(link.url, '_blank')
 
 		const updated = [link, ...recentPages.filter((l) => l.url !== link.url)].slice(0, 5)
-		setRecentPages(updated)
 		localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(updated))
+		window.dispatchEvent(new Event('recent-pages-updated'))
 	}
 
 	const handleCopyLink = (e: React.MouseEvent, url: string) => {
@@ -120,22 +145,6 @@ export function CommandMenu({ links }: Props) {
 
 	return (
 		<>
-			<p className='fixed bottom-0 left-0 right-0 hidden border-t bg-background/95 backdrop-blur-sm border-t-border text-muted-foreground p-2 text-center text-xs print:hidden xl:block z-40'>
-				Press{' '}
-				<kbd className='pointer-events-none inline-flex h-6 select-none items-center gap-1 rounded-md border border-border bg-muted px-2 font-mono text-xs font-medium shadow-sm'>
-					<span className='text-xs'>⌘</span>K
-				</kbd>{' '}
-				to open command menu
-			</p>
-			<Button
-				onClick={() => setOpen((open) => !open)}
-				variant='outline'
-				size='icon'
-				className='fixed bottom-4 right-4 size-12 rounded-full shadow-xl bg-background/90 backdrop-blur-sm border-2 border-border print:hidden xl:hidden z-50 transition-all duration-200 hover:scale-110'
-				aria-label='Open command menu'
-			>
-				<CommandIcon className='h-5 w-5' />
-			</Button>
 			<CommandDialog open={open} onOpenChange={setOpen}>
 				<CommandInput placeholder='Search links, actions, or type a command...' className='h-14' />
 				<CommandList className='max-h-[500px]'>

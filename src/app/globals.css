@@ -1,152 +1,85 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Design system — "Ink & Ember" / Liquid Glass
+  Warm neutral ground, one signal colour (ember), glass surfaces that catch light.
+*/
 @layer base {
-	/* Faction variables: Blacks (default / Red & Gold) */
-	:root, .faction-blacks {
-		--font-cinzel: 'Cinzel', serif;
-		--font-cinzel-dec: 'Cinzel Decorative', serif;
-		--background: 0 0% 98%;
-		--foreground: 0 0% 8%;
+	:root {
+		/* Bone paper */
+		--background: 40 24% 92%;
+		--foreground: 24 18% 9%;
+		--card: 40 30% 97%;
+		--card-foreground: 24 18% 9%;
+		--popover: 40 30% 97%;
+		--popover-foreground: 24 18% 9%;
+		--primary: 13 86% 40%;
+		--primary-foreground: 40 30% 97%;
+		--secondary: 38 18% 86%;
+		--secondary-foreground: 24 18% 12%;
+		--muted: 38 18% 86%;
+		--muted-foreground: 28 9% 38%;
+		--accent: 38 24% 88%;
+		--accent-foreground: 24 18% 9%;
+		--destructive: 0 72% 45%;
+		--destructive-foreground: 40 30% 97%;
+		--border: 30 14% 78%;
+		--input: 30 14% 78%;
+		--ring: 13 86% 48%;
+		--radius: 1.25rem;
 
-		--card: 0 0% 100%;
-		--card-foreground: 0 0% 8%;
+		/* Glass tokens */
+		--glass-fill: 40 40% 98%;
+		--glass-fill-a: 0.58;
+		--glass-edge: 24 20% 10%;
+		--glass-edge-a: 0.08;
+		--glass-hi: 0 0% 100%;
+		--glass-hi-a: 0.85;
+		--glass-shadow: 24 30% 20%;
 
-		--popover: 0 0% 100%;
-		--popover-foreground: 0 0% 8%;
-
-		--primary: 0 85% 45%; /* Crimson */
-		--primary-foreground: 0 0% 100%;
-
-		--secondary: 0 0% 94%;
-		--secondary-foreground: 0 0% 8%;
-
-		--muted: 0 0% 94%;
-		--muted-foreground: 0 0% 40%;
-
-		--accent: 0 70% 96%;
-		--accent-foreground: 0 85% 40%;
-
-		--destructive: 0 84.2% 60.2%;
-		--destructive-foreground: 0 0% 98%;
-
-		--border: 0 0% 90%;
-		--input: 0 0% 90%;
-		--ring: 0 85% 45%;
-
-		--radius: 0.75rem;
-
-		--gradient-start: 0 85% 45%;
-		--gradient-end: 35 90% 50%; /* Gold */
-		--glow-color: 0 85% 45%;
+		/* Backdrop light — what the glass refracts */
+		--orb-1: 13 90% 58%;
+		--orb-2: 36 85% 62%;
+		--orb-3: 190 25% 55%;
+		--orb-a: 0.38;
 	}
 
-	.dark, .dark.faction-blacks {
-		--background: 0 0% 4%; /* Coal Black */
-		--foreground: 0 0% 90%;
+	.dark {
+		/* Ink */
+		--background: 24 10% 4.5%;
+		--foreground: 38 22% 92%;
+		--card: 24 8% 8%;
+		--card-foreground: 38 22% 92%;
+		--popover: 24 8% 9%;
+		--popover-foreground: 38 22% 92%;
+		--primary: 14 100% 62%;
+		--primary-foreground: 24 20% 6%;
+		--secondary: 24 7% 13%;
+		--secondary-foreground: 38 22% 92%;
+		--muted: 24 7% 13%;
+		--muted-foreground: 32 9% 62%;
+		--accent: 24 7% 14%;
+		--accent-foreground: 38 22% 92%;
+		--destructive: 0 62% 40%;
+		--destructive-foreground: 38 22% 92%;
+		--border: 24 6% 17%;
+		--input: 24 6% 17%;
+		--ring: 14 100% 62%;
 
-		--card: 0 0% 7%; /* Obsidian */
-		--card-foreground: 0 0% 90%;
+		--glass-fill: 30 20% 100%;
+		--glass-fill-a: 0.055;
+		--glass-edge: 0 0% 100%;
+		--glass-edge-a: 0.1;
+		--glass-hi: 0 0% 100%;
+		--glass-hi-a: 0.22;
+		--glass-shadow: 0 0% 0%;
 
-		--popover: 0 0% 7%;
-		--popover-foreground: 0 0% 90%;
-
-		--primary: 0 85% 50%;
-		--primary-foreground: 0 0% 100%;
-
-		--secondary: 0 0% 11%;
-		--secondary-foreground: 0 0% 90%;
-
-		--muted: 0 0% 11%;
-		--muted-foreground: 0 0% 60%;
-
-		--accent: 0 50% 13%;
-		--accent-foreground: 0 85% 75%;
-
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 0 0% 98%;
-
-		--border: 0 0% 12%;
-		--input: 0 0% 12%;
-		--ring: 0 85% 50%;
-
-		--gradient-start: 0 85% 55%;
-		--gradient-end: 35 90% 55%;
-		--glow-color: 0 85% 50%;
-	}
-
-	/* Faction variables: Greens (Wildfire Green & Bronze/Gold) */
-	.faction-greens {
-		--background: 140 10% 98%;
-		--foreground: 140 20% 8%;
-
-		--card: 0 0% 100%;
-		--card-foreground: 140 20% 8%;
-
-		--popover: 0 0% 100%;
-		--popover-foreground: 140 20% 8%;
-
-		--primary: 142 70% 35%; /* Wildfire Green */
-		--primary-foreground: 0 0% 100%;
-
-		--secondary: 140 10% 94%;
-		--secondary-foreground: 140 20% 8%;
-
-		--muted: 140 10% 94%;
-		--muted-foreground: 140 10% 40%;
-
-		--accent: 142 50% 95%;
-		--accent-foreground: 142 70% 35%;
-
-		--destructive: 0 84.2% 60.2%;
-		--destructive-foreground: 0 0% 98%;
-
-		--border: 140 10% 90%;
-		--input: 140 10% 90%;
-		--ring: 142 70% 35%;
-
-		--radius: 0.75rem;
-
-		--gradient-start: 142 70% 35%;
-		--gradient-end: 45 80% 45%; /* Bronze */
-		--glow-color: 142 70% 35%;
-	}
-
-	.dark.faction-greens {
-		--background: 140 10% 4%; /* Wildfire Dark Black */
-		--foreground: 140 10% 90%;
-
-		--card: 140 10% 7%;
-		--card-foreground: 140 10% 90%;
-
-		--popover: 140 10% 7%;
-		--popover-foreground: 140 10% 90%;
-
-		--primary: 142 70% 42%;
-		--primary-foreground: 0 0% 100%;
-
-		--secondary: 140 10% 11%;
-		--secondary-foreground: 140 10% 90%;
-
-		--muted: 140 10% 11%;
-		--muted-foreground: 140 10% 60%;
-
-		--accent: 142 40% 13%;
-		--accent-foreground: 142 70% 75%;
-
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 0 0% 98%;
-
-		--border: 140 10% 12%;
-		--input: 140 10% 12%;
-		--ring: 142 70% 42%;
-
-		--gradient-start: 142 70% 45%;
-		--gradient-end: 45 80% 50%;
-		--glow-color: 142 70% 42%;
+		--orb-1: 12 100% 52%;
+		--orb-2: 32 95% 50%;
+		--orb-3: 196 40% 32%;
+		--orb-a: 0.34;
 	}
 }
 
@@ -155,213 +88,280 @@
 		@apply border-border;
 		box-sizing: border-box;
 	}
-	body {
-		@apply bg-background text-foreground;
-	}
 
 	html {
 		scroll-behavior: smooth;
+		scroll-padding-top: 96px;
+		-webkit-text-size-adjust: 100%;
 	}
 
-	/* Subtle animated mesh gradient background */
-	body::before {
-		content: '';
+	body {
+		@apply bg-background text-foreground;
+		font-feature-settings: 'ss01', 'cv11';
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		overflow-x: hidden;
+	}
+
+	::selection {
+		background: hsl(var(--primary) / 0.28);
+	}
+
+	:focus-visible {
+		outline: 2px solid hsl(var(--primary));
+		outline-offset: 3px;
+		border-radius: 8px;
+	}
+}
+
+@layer components {
+	/* ───────── Ambient light field ───────── */
+	.ambient {
+		will-change: transform;
+		transform: translate3d(0, calc(var(--sy, 0) * -0.07px), 0);
 		position: fixed;
 		inset: 0;
 		z-index: -1;
-		opacity: 0.4;
-		background:
-			radial-gradient(ellipse 80% 60% at 10% 20%, hsl(var(--gradient-start) / 0.15), transparent 60%),
-			radial-gradient(ellipse 60% 80% at 90% 80%, hsl(var(--gradient-end) / 0.12), transparent 60%);
-		animation: meshShift 20s ease-in-out infinite alternate;
+		overflow: hidden;
 		pointer-events: none;
 	}
-
-	@keyframes meshShift {
-		0% { opacity: 0.35; }
-		50% { opacity: 0.5; }
-		100% { opacity: 0.35; }
+	/* Orbs are plain radial gradients: no filter:blur, no animation → painted once, composited only. */
+	.ambient i {
+		position: absolute;
+		border-radius: 9999px;
+		opacity: var(--orb-a);
+	}
+	.ambient i:nth-child(1) {
+		width: 70vw; height: 70vw; left: -22vw; top: -26vw;
+		background: radial-gradient(closest-side, hsl(var(--orb-1)), transparent);
+	}
+	.ambient i:nth-child(2) {
+		width: 60vw; height: 60vw; right: -18vw; top: 16vh;
+		background: radial-gradient(closest-side, hsl(var(--orb-3)), transparent);
+	}
+	.ambient i:nth-child(3) {
+		width: 54vw; height: 54vw; left: 18vw; bottom: -26vw;
+		background: radial-gradient(closest-side, hsl(var(--orb-2)), transparent);
+	}
+	/* static grain, behind content, no blend mode */
+	.ambient::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		opacity: 0.05;
+		background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 	}
 
-	/* Focus styles for accessibility */
-	.focus-visible:focus {
-		outline: 2px solid hsl(var(--ring));
-		outline-offset: 2px;
+	/* ───────── Liquid glass ─────────
+	   fill + blur/saturate + specular rim + soft drop, plus a pointer-tracked
+	   light (--mx/--my set by <GlassLight/>) that slides across the surface. */
+	.glass {
+		position: relative;
+		isolation: isolate;
+		background:
+			linear-gradient(
+				155deg,
+				hsl(var(--glass-fill) / calc(var(--glass-fill-a) * 1.5)),
+				hsl(var(--glass-fill) / var(--glass-fill-a)) 45%,
+				hsl(var(--glass-fill) / calc(var(--glass-fill-a) * 0.7))
+			);
+		-webkit-backdrop-filter: blur(20px) saturate(170%);
+		backdrop-filter: blur(20px) saturate(170%);
+		border-radius: var(--glass-r, 1.75rem);
+		box-shadow:
+			inset 0 1px 0 0 hsl(var(--glass-hi) / var(--glass-hi-a)),
+			inset 0 -1px 0 0 hsl(var(--glass-edge) / 0.04),
+			inset 0 0 0 1px hsl(var(--glass-edge) / var(--glass-edge-a)),
+			inset 0 0 24px hsl(var(--glass-hi) / 0.03),
+			0 1px 2px hsl(var(--glass-shadow) / 0.08),
+			0 18px 48px -18px hsl(var(--glass-shadow) / 0.35);
+		transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+	}
+	/* pointer light */
+	.glass::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.4s ease;
+		background: radial-gradient(
+			420px circle at var(--mx, 50%) var(--my, 0%),
+			hsl(var(--glass-hi) / 0.16),
+			transparent 60%
+		);
+	}
+	.glass:hover::before { opacity: 1; }
+	/* rim light that follows pointer — masked to a 1px ring */
+	.glass::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		padding: 1px;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.4s ease;
+		background: radial-gradient(
+			260px circle at var(--mx, 50%) var(--my, 0%),
+			hsl(var(--primary) / 0.7),
+			transparent 70%
+		);
+		-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+		-webkit-mask-composite: xor;
+		mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	}
+	.glass:hover::after { opacity: 1; }
+
+	.glass-lift:hover { transform: translateY(-3px); }
+
+	/* True refraction: the SVG lens (see <LiquidFilter/>) bends whatever is behind the glass.
+	   Chromium only, and hover-only so it costs nothing while idle. */
+	.can-refract .glass-refract:hover {
+		-webkit-backdrop-filter: blur(6px) url(#liquid-lens) saturate(180%);
+		backdrop-filter: blur(6px) url(#liquid-lens) saturate(180%);
 	}
 
-	/* Reduce motion for users who prefer it */
-	@media (prefers-reduced-motion: reduce) {
-		*,
-		*::before,
-		*::after {
-			animation-duration: 0.01ms !important;
-			animation-iteration-count: 1 !important;
-			transition-duration: 0.01ms !important;
-			scroll-behavior: auto !important;
-		}
-		body::before {
-			animation: none !important;
-		}
+	.skip-link {
+		position: fixed; left: 1rem; top: -4rem; z-index: 100;
+		padding: 0.6rem 1.1rem; border-radius: 9999px;
+		background: hsl(var(--foreground)); color: hsl(var(--background));
+		font-size: 0.8rem; font-weight: 500; transition: top 0.2s ease;
+	}
+	.skip-link:focus { top: 1rem; }
+
+	.glass-pill {
+		--glass-r: 9999px;
+	}
+
+	/* Recessed glass (inputs, chips) */
+	.glass-inset {
+		background: hsl(var(--glass-edge) / 0.045);
+		box-shadow:
+			inset 0 1px 2px hsl(var(--glass-shadow) / 0.25),
+			inset 0 0 0 1px hsl(var(--glass-edge) / 0.07);
+		border-radius: 9999px;
+	}
+
+	/* ───────── Type ───────── */
+	.font-display {
+		font-family: var(--font-display), 'Times New Roman', serif;
+		font-weight: 400;
+		letter-spacing: -0.02em;
+	}
+	.eyebrow {
+		font-family: var(--font-geist-mono), ui-monospace, monospace;
+		font-size: 0.6875rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: hsl(var(--muted-foreground));
+	}
+
+	/* ───────── Reveal on scroll ───────── */
+	.js .reveal {
+		opacity: 0;
+		transform: translateY(18px);
+		filter: blur(6px);
+		transition:
+			opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+			transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+			filter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition-delay: var(--d, 0ms);
+	}
+	.js .reveal.in { opacity: 1; transform: none; filter: none; }
+	.reveal { transition-delay: var(--d, 0ms); }
+
+	/* heading rule draws itself when its header reveals */
+	.rule { transform-origin: left; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s; }
+	.js .reveal:not(.in) .rule { transform: scaleX(0); }
+
+	/* Scrollbar-less chip rows */
+	.no-scrollbar { scrollbar-width: none; }
+	.no-scrollbar::-webkit-scrollbar { display: none; }
+
+	.pulse-dot {
+		position: relative;
+		width: 7px; height: 7px;
+		border-radius: 9999px;
+		background: hsl(var(--primary));
+	}
+	.pulse-dot::after {
+		content: '';
+		position: absolute;
+		inset: -4px;
+		border-radius: inherit;
+		border: 1px solid hsl(var(--primary) / 0.6);
+		animation: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) 4;
+	}
+	@keyframes ping-soft {
+		0% { transform: scale(0.6); opacity: 1; }
+		100% { transform: scale(1.8); opacity: 0; }
 	}
 }
 
 @layer utilities {
-	.print-force-new-page {
-		page-break-before: always;
-	}
-
-	/* Optimize for print */
-	@media print {
-		body {
-			background: white !important;
-			color: black !important;
-			font-size: 12pt;
-			line-height: 1.4;
-		}
-		body::before {
-			display: none !important;
-		}
-		img {
-			filter: none !important;
-			max-width: 100% !important;
-			height: auto !important;
-		}
-		a {
-			color: black !important;
-			text-decoration: underline;
-		}
-		.dark,
-		.dark * {
-			background: white !important;
-			color: black !important;
-		}
-		.print\:hidden,
-		[class*="print:hidden"] {
-			display: none !important;
-		}
-		.page-break-before {
-			page-break-before: always;
-		}
-		.page-break-after {
-			page-break-after: always;
-		}
-		.text-pretty {
-			text-align: justify;
-		}
-	}
-
-	/* Performance optimizations */
-	.will-change-transform {
-		will-change: transform;
-	}
-	.will-change-opacity {
-		will-change: opacity;
-	}
-
-	/* Optimized animations */
+	.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
 	@keyframes fadeIn {
-		from {
-			opacity: 0;
-			transform: translateY(16px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
+		from { opacity: 0; transform: translateY(8px); }
+		to { opacity: 1; transform: none; }
 	}
+	.print-force-new-page { page-break-before: always; }
+}
 
-	.animate-fade-in {
-		animation: fadeIn 0.5s ease-out forwards;
+@media (max-width: 640px) {
+	.ambient i:nth-child(3) { display: none; }
+	.glass { -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
+	.reveal { opacity: 1; transform: none; filter: none; }
+}
 
-	/* Slide in from right animation for mobile menu */
-	@keyframes slideInRight {
-		from {
-			transform: translateX(100%);
-			opacity: 0;
-		}
-		to {
-			transform: translateX(0);
-			opacity: 1;
-		}
+@media (prefers-reduced-transparency: reduce) {
+	.glass {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background: hsl(var(--card));
 	}
+}
 
-	.animate-slide-in-right {
-		animation: slideInRight 0.3s ease-out forwards;
+/* "Reduce effects" — user switch (see lib/fx.ts). Unlayered so it always wins. */
+html[data-fx='off'] .glass,
+html[data-fx='off'].can-refract .glass-refract:hover {
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	background: hsl(var(--card) / 0.9);
+}
+html[data-fx='off'] .glass::before,
+html[data-fx='off'] .glass::after,
+html[data-fx='off'] .ambient { display: none; }
+
+@media print {
+	:root, .dark {
+		--background: 0 0% 100%; --foreground: 0 0% 8%; --card: 0 0% 100%;
+		--muted-foreground: 0 0% 30%; --primary: 13 80% 40%; --border: 0 0% 82%;
 	}
-
-	/* Stagger animation for children */
-	.animate-fade-in:nth-child(1) { animation-delay: 0.05s; }
-	.animate-fade-in:nth-child(2) { animation-delay: 0.1s; }
-	.animate-fade-in:nth-child(3) { animation-delay: 0.15s; }
-	.animate-fade-in:nth-child(4) { animation-delay: 0.2s; }
-	.animate-fade-in:nth-child(5) { animation-delay: 0.25s; }
-
-	/* Gradient text helper */
-	.text-gradient {
-		background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-clip: text;
+	@page { margin: 14mm; }
+	html, body { background: #fff !important; color: #111 !important; font-size: 11pt; }
+	body::after, .ambient, nav, .no-print, .skip-link { display: none !important; }
+	.glass {
+		background: none !important; box-shadow: none !important;
+		-webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+		border: 1px solid #d6d6d6; break-inside: avoid;
 	}
-
-	/* Glow ring for avatar */
-	.glow-ring {
-		box-shadow:
-			0 0 0 3px hsl(var(--background)),
-			0 0 0 5px hsl(var(--primary) / 0.3),
-			0 0 20px hsl(var(--primary) / 0.15);
-	}
-
-	/* Smooth scroll behavior */
-	html {
-		scroll-behavior: smooth;
-		scroll-padding-top: 100px;
-	}
-
-	/* Screen reader only class */
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border-width: 0;
-	}
-
-	.focus\:not-sr-only:focus {
-		position: static;
-		width: auto;
-		height: auto;
-		padding: inherit;
-		margin: inherit;
-		overflow: visible;
-		clip: auto;
-		white-space: normal;
-	}
-
-	.font-cinzel {
-		font-family: var(--font-cinzel), serif;
-	}
-
-	.font-cinzel-dec {
-		font-family: var(--font-cinzel-dec), serif;
-	}
-
-	.dragon-glow {
-		box-shadow: 0 0 15px hsla(var(--glow-color), 0.35);
-	}
-
-	.dragon-glow-hover {
-		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-	}
-
-	.dragon-glow-hover:hover {
-		box-shadow: 0 0 25px hsla(var(--glow-color), 0.55);
-		border-color: hsla(var(--glow-color), 0.5) !important;
-		transform: translateY(-2px);
-	}
+	.glass::before, .glass::after { display: none !important; }
+	.js .reveal, .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+	.rule, .js .reveal:not(.in) .rule { transform: none !important; }
+	section { padding-top: 1.4rem !important; padding-bottom: 0.6rem !important; }
+	section:first-of-type { min-height: 0 !important; padding-top: 0 !important; }
+	h1 { font-size: 3rem !important; }
+	a { color: inherit !important; }
 }

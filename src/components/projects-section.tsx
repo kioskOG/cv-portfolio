@@ -13,6 +13,8 @@ interface Project {
 		label: string
 	}
 	isNew?: boolean
+	stars?: number
+	language?: string | null
 }
 
 interface ProjectsSectionProps {
@@ -30,7 +32,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 	return (
 		<>
 			<ProjectFilter projects={projects} onFilterChange={setFilteredProjects} />
-			<div className='-mx-3 grid grid-cols-1 gap-3 print:grid-cols-3 print:gap-2 md:grid-cols-2 lg:grid-cols-3'>
+			<div className='grid grid-cols-1 gap-3 print:grid-cols-3 md:grid-cols-2 lg:grid-cols-3'>
 				{safeFilteredProjects.map((project) => (
 					<MemoizedProjectCard
 						key={project.title}
@@ -39,11 +41,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 						tags={project.techStack}
 						link={project.link?.href}
 						isNew={project.isNew}
+						stars={project.stars}
+						language={project.language}
 					/>
 				))}
 			</div>
 			{safeFilteredProjects.length === 0 && (
-				<div className='text-center py-12 text-muted-foreground'>
+				<div className='py-16 text-center text-muted-foreground'>
 					<p>No projects found matching your search criteria.</p>
 				</div>
 			)}

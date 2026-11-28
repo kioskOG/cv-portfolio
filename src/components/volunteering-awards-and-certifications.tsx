@@ -1,156 +1,89 @@
 'use client'
 
 import React from 'react'
-import { Trophy, Users, CheckCircle2 } from 'lucide-react'
-import { Card as UICard } from '@/components/ui/card'
+import Image from 'next/image'
+import { Reveal } from '@/components/reveal'
 
-/**
- * Unified Card (matches ProjectCard behavior)
- */
-const Card = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
-  <UICard className={`transition-all duration-300 hover:shadow-lg hover:border-primary/20 ${className}`}>
-    {children}
-  </UICard>
-)
-
-/**
- * Badge (kept simple & consistent)
- */
-const Badge = ({ children }: { children: React.ReactNode }) => (
-  <span className="px-3 py-1 text-xs rounded-md bg-muted text-muted-foreground">
-    {children}
-  </span>
-)
-
-/**
- * Volunteering Section
- */
-export function VolunteeringSection({ volunteering, mode = 'modern' }: { volunteering: any[], mode?: 'modern' | 'westeros' }) {
-  if (!volunteering || volunteering.length === 0) return null
-
-  return (
-    <section className="space-y-6">
-      <h3 className={`text-xl font-bold flex items-center gap-2 ${mode === 'westeros' ? 'font-cinzel' : ''}`}>
-        <Users className="size-4" />
-        {mode === 'westeros' ? 'Grand Instructor Chronicles' : 'Volunteering & Mentorship'}
-      </h3>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {volunteering.map((item, index) => (
-          <Card key={index} className="p-5 border border-border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-0.5 dragon-glow-hover">
-            <div className="space-y-3">
-              <div className="flex items-start justify-between gap-2">
-                <h4 className={`text-base font-semibold text-foreground ${mode === 'westeros' ? 'font-cinzel' : ''}`}>
-                  {item.role}
-                </h4>
-
-                <Badge>
-                  {item.start?.includes(' ') ? item.start.split(' ')[1] : item.start}
-                </Badge>
-              </div>
-
-              <p className="text-sm text-primary font-mono">
-                {item.organization}
-              </p>
-
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </section>
-  )
+function Sub({ title, children }: { title: string; children: React.ReactNode }) {
+	return (
+		<Reveal>
+			<h3 className='eyebrow mb-5 flex items-center gap-3'>
+				<span>{title}</span>
+				<span className='h-px flex-1 bg-foreground/10' />
+			</h3>
+			{children}
+		</Reveal>
+	)
 }
 
-/**
- * Awards Section
- */
-export function AwardsSection({ awards, mode = 'modern' }: { awards: any[], mode?: 'modern' | 'westeros' }) {
-  if (!awards || awards.length === 0) return null
-
-  return (
-    <section className="space-y-6">
-      <h3 className={`text-xl font-bold flex items-center gap-2 ${mode === 'westeros' ? 'font-cinzel' : ''}`}>
-        <Trophy className="size-4" />
-        {mode === 'westeros' ? 'Honors & Laurels of the Realm' : 'Awards & Recognition'}
-      </h3>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {awards.map((award, index) => (
-          <Card key={index} className="p-5 border border-border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg hover:border-primary/20 hover:-translate-y-0.5 dragon-glow-hover">
-            <div className="space-y-3">
-              <h4 className={`text-base font-semibold text-foreground ${mode === 'westeros' ? 'font-cinzel' : ''}`}>
-                {award.title}
-              </h4>
-
-              <p className="text-xs text-muted-foreground">
-                {award.date}
-              </p>
-
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {award.description}
-              </p>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </section>
-  )
+export function VolunteeringSection({ volunteering }: { volunteering: any[] }) {
+	if (!volunteering?.length) return null
+	return (
+		<Sub title='Volunteering & mentorship'>
+			<div className='grid gap-3 md:grid-cols-2'>
+				{volunteering.map((item, i) => (
+					<div key={i} className='glass glass-lift p-6 [--glass-r:1.5rem]'>
+						<div className='mb-1 flex items-start justify-between gap-3'>
+							<h4 className='font-display text-2xl leading-tight'>{item.role}</h4>
+							<span className='eyebrow shrink-0 pt-2'>{item.start?.includes(' ') ? item.start.split(' ')[1] : item.start}</span>
+						</div>
+						<p className='mb-3 font-mono text-xs text-primary'>{item.organization}</p>
+						<p className='text-sm leading-relaxed text-muted-foreground'>{item.description}</p>
+					</div>
+				))}
+			</div>
+		</Sub>
+	)
 }
 
-/**
- * Certifications Section
- */
-export function CertificationsSection({ certifications, mode = 'modern' }: { certifications: any[], mode?: 'modern' | 'westeros' }) {
-  if (!certifications || certifications.length === 0) return null
-
-  return (
-    <section className="space-y-6">
-      <h3 className={`text-xl font-bold flex items-center gap-2 ${mode === 'westeros' ? 'font-cinzel' : ''}`}>
-        <CheckCircle2 className="size-4 text-primary" />
-        {mode === 'westeros' ? 'Citadel Seals & Decrees' : 'Certifications'}
-      </h3>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {certifications.map((cert, index) => (
-          <Card key={index} className="flex flex-col items-center p-5 border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-lg hover:border-primary/50 hover:-translate-y-1 dragon-glow-hover">
-            {cert.image && (
-              <img src={cert.image} alt={cert.name} className="w-24 h-24 mb-4 object-contain drop-shadow-md" />
-            )}
-            <h4 className={`text-sm font-semibold text-center leading-tight ${mode === 'westeros' ? 'font-cinzel text-primary' : ''}`}>
-              {cert.name}
-            </h4>
-            <p className="text-xs text-muted-foreground mt-2 text-center">
-              {cert.issuer}
-            </p>
-          </Card>
-        ))}
-      </div>
-    </section>
-  )
+export function AwardsSection({ awards }: { awards: any[] }) {
+	if (!awards?.length) return null
+	return (
+		<Sub title='Awards & recognition'>
+			<div className='grid gap-3 md:grid-cols-2'>
+				{awards.map((a, i) => (
+					<div key={i} className='glass glass-lift p-6 [--glass-r:1.5rem]'>
+						{a.date && <p className='eyebrow mb-3'>{a.date}</p>}
+						<h4 className='mb-2 font-display text-2xl leading-tight'>{a.title}</h4>
+						<p className='text-sm leading-relaxed text-muted-foreground'>{a.description}</p>
+					</div>
+				))}
+			</div>
+		</Sub>
+	)
 }
 
-/**
- * Combined Section
- */
+export function CertificationsSection({ certifications }: { certifications: any[] }) {
+	if (!certifications?.length) return null
+	return (
+		<Sub title='Certifications'>
+			<div className='grid grid-cols-2 gap-3 md:grid-cols-3'>
+				{certifications.map((c, i) => (
+					<div key={i} className='glass glass-lift flex flex-col items-center p-6 text-center [--glass-r:1.5rem]'>
+						{c.image && <Image src={c.image} alt={c.name} width={96} height={96} className='mb-4 size-24 object-contain drop-shadow-lg' />}
+						<h4 className='text-sm font-medium leading-snug'>{c.name}</h4>
+						<p className='mt-1.5 font-mono text-[11px] text-muted-foreground'>{c.issuer}</p>
+					</div>
+				))}
+			</div>
+		</Sub>
+	)
+}
+
 export default function VolunteeringAwardsSection({
-  volunteering,
-  awards,
-  certifications,
-  mode = 'modern',
+	volunteering,
+	awards,
+	certifications
 }: {
-  volunteering: any[]
-  awards: any[]
-  certifications: any[]
-  mode?: 'modern' | 'westeros'
+	volunteering: any[]
+	awards: any[]
+	certifications: any[]
 }) {
-  return (
-    <div className="space-y-12">
-      <VolunteeringSection volunteering={volunteering} mode={mode} />
-      <AwardsSection awards={awards} mode={mode} />
-      <CertificationsSection certifications={certifications} mode={mode} />
-    </div>
-  )
+	return (
+		<div className='space-y-16'>
+			<VolunteeringSection volunteering={volunteering} />
+			<AwardsSection awards={awards} />
+			<CertificationsSection certifications={certifications} />
+		</div>
+	)
 }

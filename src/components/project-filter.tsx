@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from 'react'
 import { Input } from '@/components/ui/input'
 import { SearchIcon, XIcon } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 
 interface Project {
 	title: string
@@ -55,55 +54,49 @@ export function ProjectFilter({ projects, onFilterChange }: ProjectFilterProps) 
 	}, [filteredProjects, onFilterChange])
 
 	return (
-		<div className='space-y-4 mb-6'>
+		<div className='mb-8 space-y-5'>
 			<div className='relative'>
-				<SearchIcon className='absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground' />
+				<SearchIcon className='pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground' />
 				<Input
 					type='text'
-					placeholder='Search projects...'
+					placeholder='Search projects, tools, tags…'
 					value={searchQuery}
 					onChange={(e) => setSearchQuery(e.target.value)}
-					className='pl-10 pr-10'
+					className='pl-11 pr-11'
 				/>
 				{searchQuery && (
-					<Button
-						variant='ghost'
-						size='icon'
-						className='absolute right-1 top-1/2 -translate-y-1/2 size-8'
+					<button
+						className='absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground'
 						onClick={() => setSearchQuery('')}
 						aria-label='Clear search'
 					>
 						<XIcon className='size-4' />
-					</Button>
+					</button>
 				)}
 			</div>
-			<div className='flex flex-wrap gap-2'>
-				<Button
-					variant={selectedTag === null ? 'default' : 'outline'}
-					size='sm'
-					onClick={() => setSelectedTag(null)}
-					className='text-xs'
-				>
-					All
-				</Button>
-				{allTags.map((tag) => (
-					<Button
-						key={tag}
-						variant={selectedTag === tag ? 'default' : 'outline'}
-						size='sm'
-						onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
-						className='text-xs transition-all duration-200 hover:scale-105'
-					>
-						{tag}
-					</Button>
-				))}
+			<div className='no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1'>
+				{[null, ...allTags].map((tag) => {
+					const on = selectedTag === tag
+					return (
+						<button
+							key={tag ?? 'all'}
+							onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
+							className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium ring-1 ring-inset transition-all ${
+								on
+									? 'bg-foreground text-background ring-foreground'
+									: 'text-muted-foreground ring-foreground/15 hover:text-foreground hover:ring-foreground/40'
+							}`}
+						>
+							{tag ?? 'All'}
+						</button>
+					)
+				})}
 			</div>
 			{filteredProjects.length !== safeProjects.length && (
-				<p className='text-sm text-muted-foreground'>
-					Showing {filteredProjects.length} of {safeProjects.length} projects
+				<p className='eyebrow'>
+					{filteredProjects.length} / {safeProjects.length} projects
 				</p>
 			)}
 		</div>
 	)
 }
-
