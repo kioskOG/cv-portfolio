@@ -1,101 +1,13 @@
-// 'use client'
-
-// import { Button } from '@/components/ui/button'
-// import { DownloadIcon } from 'lucide-react'
-// import { RESUME_DATA } from '@/data/resume-data'
-
-// export function DownloadResumeButton() {
-// 	const handleDownload = () => {
-// 		// Create a simple text resume or link to a PDF
-// 		const resumeText = `
-// ${RESUME_DATA.name}
-// ${RESUME_DATA.location}
-// ${RESUME_DATA.contact.email.at}
-// ${RESUME_DATA.contact.tel.phoneNumber}
-
-// ${RESUME_DATA.about}
-
-// WORK EXPERIENCE
-// ${RESUME_DATA.work.map((work) => `
-// ${work.company}
-// ${work.jobs.map((job) => `${job.title} | ${job.start} - ${job.end}`).join('\n')}
-// `).join('\n')}
-
-// EDUCATION
-// ${RESUME_DATA.education.map((edu) => `
-// ${edu.school}
-// ${edu.degree} | ${edu.start} - ${edu.end}
-// `).join('\n')}
-
-// SKILLS
-// ${RESUME_DATA.skills.join(', ')}
-
-// PROJECTS
-// ${RESUME_DATA.projects.map((p) => `- ${p.title}: ${p.description}`).join('\n')}
-// 		`.trim()
-
-// 		const blob = new Blob([resumeText], { type: 'text/plain' })
-// 		const url = URL.createObjectURL(blob)
-// 		const a = document.createElement('a')
-// 		a.href = url
-// 		a.download = `${RESUME_DATA.name.replace(/\s+/g, '_')}_Resume.txt`
-// 		document.body.appendChild(a)
-// 		a.click()
-// 		document.body.removeChild(a)
-// 		URL.revokeObjectURL(url)
-// 	}
-
-// 	return (
-// 		<Button
-// 			onClick={handleDownload}
-// 			variant='outline'
-// 			className='gap-2 transition-all duration-200 hover:scale-105'
-// 		>
-// 			<DownloadIcon className='size-4' />
-// 			Download Resume
-// 		</Button>
-// 	)
-// }
-
-
-'use client'
-
-import React from 'react'
-import { Download } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-/**
- * DownloadResumeButton Component
- */
-export function DownloadResumeButton() {
-    const handleDownload = () => {
-        // Ensure your PDF is placed in the /public folder and named exactly as below
-        const resumeFileUrl = '/jatin_sharma.pdf';
-        
-        // Filename that will appear for the user
-        const fileName = 'jatin_sharma.pdf';
-
-        const link = document.createElement('a');
-        link.href = resumeFileUrl;
-        link.download = fileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    };
-
-    return (
-        <Button
-            onClick={handleDownload}
-            variant="outline"
-            className="group gap-2 transition-all duration-200 hover:scale-105"
-        >
-            <Download className="size-4 group-hover:animate-bounce" />
-            Download PDF Resume
-        </Button>
-    )
-}
-
-// Default export named App to ensure the Canvas preview can render successfully
-export default function App() {
-    return <DownloadResumeButton />;
+export function DownloadResumeButton({ label = 'Résumé' }: { label?: string }) {
+	return (
+		<Button asChild size='lg' className='group h-11 pl-6 pr-5'>
+			<a href='/resume'>
+				{label}
+				<ArrowUpRight className='size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5' />
+			</a>
+		</Button>
+	)
 }

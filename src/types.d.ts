@@ -22,7 +22,7 @@ export interface ContactTel {
 export interface ContactInfo {
 	link: ContactLink
 	email: ContactEmail
-	tel: ContactTel
+	tel?: ContactTel
 	blog: ContactLink
 	social: SocialLink[]
 }
@@ -36,6 +36,7 @@ export interface EducationEntry {
 }
 
 export interface JobsEntry {
+	highlights?: { value: string; label: string }[]
 	title: string
 	start: string
 	end: string

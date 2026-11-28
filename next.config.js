@@ -4,8 +4,8 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-	// allowedDevOrigins: ['127.0.0.1', '192.168.0.12', 'localhost'],
-	allowedDevOrigins: ['*'],
+	allowedDevOrigins: ['127.0.0.1', '192.168.0.12', 'localhost'],
+	// allowedDevOrigins: ['*'],
 	images: {
 		formats: ['image/avif', 'image/webp'],
 		remotePatterns: [
@@ -50,7 +50,7 @@ const nextConfig = {
 					},
 					{
 						key: 'Content-Security-Policy',
-						value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https://va.vercel-scripts.com; frame-ancestors 'none';",
+						value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com https://plausible.io https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https://va.vercel-scripts.com https://plausible.io https://cloud.umami.is https://api-gateway.umami.dev; frame-ancestors 'none';",
 					},
 				],
 			},

@@ -24,10 +24,6 @@ export const RESUME_DATA = {
 			name: 'Email',
 			at: 'jatinvashishtha110@gmail.com'
 		},
-		tel: {
-			name: 'Phone',
-			phoneNumber: '+91xxxxxxxxxx'
-		},
 		blog: {
 			name: 'Blog',
 			url: 'https://blog.jatinog.com/'
@@ -70,6 +66,12 @@ export const RESUME_DATA = {
 					title: 'Lead DevOps & MLOps Engineer',
 					start: 'April, 2021',
 					end: 'Present',
+					highlights: [
+						{ value: '200+', label: 'services moved ECS → EKS' },
+						{ value: '$20k', label: 'saved every month' },
+						{ value: '50+', label: 'AWS accounts under Terraform' },
+						{ value: '99.9%', label: 'uptime at national peaks' }
+					],
 					description: [
 						'Architected MLOps foundations using Python, DVC, and MLflow for secure data processing, reproducible training pipelines, and model lifecycle management.',
 						'Cars24 (Client): Executed migration of 200+ production services from AWS ECS to EKS, saving ~$20,000/month by replacing Datadog with a custom SigNoz observability stack.',
@@ -96,6 +98,10 @@ export const RESUME_DATA = {
 					title: 'Jr. DevOps Engineer',
 					start: 'July, 2018',
 					end: 'April, 2021',
+					highlights: [
+						{ value: '100+', label: 'AEM websites operated' },
+						{ value: '2', label: 'data-centre migrations' }
+					],
 					description: [
 						'Managed and monitored 100+ websites running on Adobe Experience Manager (AEM) across on-premise data centers (RSDC & BSDC).',
 						'Led the successful migration of Rajasthan Government websites and AEM (6.1) infrastructure between data centers in Jaipur.',
@@ -186,7 +192,7 @@ export const RESUME_DATA = {
 		"NCA-AIIO",
 		"NVIDIA NIM",
 		"GPU Architectures (L40S, A100, H100, H200, GH200, Blackwell), NVLink, NVSwitch",
-		"Infiband",
+		"InfiniBand",
 		"RDMA",
 		"NVIDIA BlueField DPUs",
 		"CUDA",
@@ -223,7 +229,7 @@ export const RESUME_DATA = {
 		{
 			title: "Appreciation",
 			date: "",
-			description: "Reciedved appreciation multiple times from clients.",
+			description: "Received appreciation multiple times from clients.",
 		}
 	],
 	certifications: [
@@ -243,6 +249,8 @@ export const RESUME_DATA = {
 			image: "https://images.credly.com/size/340x340/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png"
 		}
 	],
+	/** Add real quotes here (with permission). The section stays hidden while this is empty. */
+	testimonials: [] as { quote: string; name: string; role: string; company?: string; url?: string }[],
 	blogs: [
 		{
 			title: 'Automating Netbird Deployment with Docker',
@@ -261,6 +269,16 @@ export const RESUME_DATA = {
 		}
 	],
 	projects: [
+		{
+			title: 'NetBird on Amazon EKS',
+			techStack: ['Terraform', 'Terragrunt', 'Helm', 'EKS', 'WireGuard', 'Zero Trust'],
+			description: 'Self-hosted NetBird on EKS: Terraform modules for every NetBird resource, Terragrunt live config, Helm charts and CI.',
+			link: {
+				label: 'github.com/kioskOG/netbird-on-eks',
+				href: 'https://github.com/kioskOG/netbird-on-eks'
+			},
+			isNew: true
+		},
 		{
 			title: 'Netbird Deployment Automation',
 			techStack: ['Docker', 'Kubernetes', 'Learning'],
